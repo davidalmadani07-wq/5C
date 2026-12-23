@@ -5,6 +5,9 @@
         ['route' => 'venues.index', 'aktif' => 'venues.*', 'ikon' => 'bi-geo-alt', 'nama' => 'Venue'],
         ['route' => 'fields.index', 'aktif' => 'fields.*', 'ikon' => 'bi-grid', 'nama' => 'Lapangan'],
         ['route' => 'facilities.index', 'aktif' => 'facilities.*', 'ikon' => 'bi-list-check', 'nama' => 'Fasilitas'],
+        ['route' => 'teams.index', 'aktif' => 'teams.*', 'ikon' => 'bi-shield', 'nama' => 'Tim'],
+        ['route' => 'players.index', 'aktif' => 'players.*', 'ikon' => 'bi-people', 'nama' => 'Pemain'],
+        ['route' => 'tournaments.index', 'aktif' => 'tournaments.*', 'ikon' => 'bi-trophy', 'nama' => 'Turnamen'],
     ];
 @endphp
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">

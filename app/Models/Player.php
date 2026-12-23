@@ -10,6 +10,13 @@ class Player extends Model
 {
     use HasFactory;
 
+    public const POSITION = [
+        'GK' => 'Kiper',
+        'DEF' => 'Bek',
+        'MID' => 'Gelandang',
+        'FWD' => 'Penyerang',
+    ];
+
     protected $fillable = ['team_id', 'name', 'jersey_number', 'position'];
 
     public function team(): BelongsTo

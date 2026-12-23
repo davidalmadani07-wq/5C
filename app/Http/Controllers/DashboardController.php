@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Facility;
 use App\Models\Field;
+use App\Models\Team;
+use App\Models\Tournament;
 use App\Models\Venue;
 
 class DashboardController extends Controller
@@ -25,6 +27,8 @@ class DashboardController extends Controller
             'jumlah_venue' => Venue::count(),
             'jumlah_lapangan' => Field::count(),
             'jumlah_fasilitas' => Facility::count(),
+            'jumlah_tim' => Team::count(),
+            'jumlah_turnamen' => Tournament::count(),
             'booking_terdekat' => $booking_terdekat,
         ]);
     }

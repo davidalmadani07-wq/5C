@@ -10,7 +10,19 @@ class Tournament extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'start_date', 'end_date', 'status'];
+    public const STATUS = [
+        'open' => 'Pendaftaran dibuka',
+        'ongoing' => 'Berlangsung',
+        'finished' => 'Selesai',
+    ];
+
+    public const REGISTRATION_STATUS = [
+        'pending' => 'Menunggu',
+        'approved' => 'Diterima',
+        'rejected' => 'Ditolak',
+    ];
+
+    protected $fillable = ['name', 'start_date', 'end_date', 'registration_fee', 'status'];
 
     protected $casts = [
         'start_date' => 'date',

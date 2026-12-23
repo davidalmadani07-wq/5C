@@ -9,14 +9,16 @@
             ['Venue', $jumlah_venue, 'venues.index', 'success'],
             ['Lapangan', $jumlah_lapangan, 'fields.index', 'danger'],
             ['Fasilitas', $jumlah_fasilitas, 'facilities.index', 'secondary'],
+            ['Tim', $jumlah_tim, 'teams.index', 'info'],
+            ['Turnamen', $jumlah_turnamen, 'tournaments.index', 'warning'],
         ] as [$nama, $jumlah, $route, $warna])
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-4">
                 <div class="small-box text-bg-{{ $warna }}">
                     <div class="inner">
                         <h3>{{ $jumlah }}</h3>
                         <p>{{ $nama }}</p>
                     </div>
-                    <a href="{{ route($route) }}" class="small-box-footer link-light">
+                    <a href="{{ route($route) }}" class="small-box-footer text-reset">
                         Lihat data <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
