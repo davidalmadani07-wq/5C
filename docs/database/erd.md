@@ -18,6 +18,7 @@ erDiagram
         string name
         string email UK
         string password
+        string level
     }
     PROFILES {
         bigint id PK
