@@ -10,6 +10,13 @@ class Booking extends Model
 {
     use HasFactory;
 
+    public const STATUS = [
+        'pending' => 'Menunggu',
+        'confirmed' => 'Dikonfirmasi',
+        'done' => 'Selesai',
+        'cancelled' => 'Dibatalkan',
+    ];
+
     protected $fillable = [
         'user_id', 'field_id', 'booking_date',
         'start_time', 'end_time', 'total_price', 'status',

@@ -12,6 +12,11 @@ class Field extends Model
 {
     use HasFactory;
 
+    public const TYPE = [
+        'minisoccer' => 'Minisoccer',
+        'futsal' => 'Futsal',
+    ];
+
     protected $fillable = ['venue_id', 'name', 'type', 'price_per_hour', 'is_active'];
 
     protected $casts = ['is_active' => 'boolean'];
