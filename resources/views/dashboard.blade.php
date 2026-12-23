@@ -3,15 +3,14 @@
 @section('judul', 'Dashboard')
 
 @section('content')
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <p class="mb-0 me-auto">Selamat datang, {{ auth()->user()->name }}.</p>
+        <a href="{{ route('bookings.create') }}" class="btn btn-sm btn-success">
+            <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah Booking
+        </a>
+    </div>
     <div class="row">
-        @foreach ([
-            ['Booking', $jumlah_booking, 'bookings.index', 'primary'],
-            ['Venue', $jumlah_venue, 'venues.index', 'success'],
-            ['Lapangan', $jumlah_lapangan, 'fields.index', 'danger'],
-            ['Fasilitas', $jumlah_fasilitas, 'facilities.index', 'secondary'],
-            ['Tim', $jumlah_tim, 'teams.index', 'info'],
-            ['Turnamen', $jumlah_turnamen, 'tournaments.index', 'warning'],
-        ] as [$nama, $jumlah, $route, $warna])
+        @foreach ($kotak as [$nama, $jumlah, $route, $warna])
             <div class="col-6 col-lg-4">
                 <div class="small-box text-bg-{{ $warna }}">
                     <div class="inner">

@@ -1,15 +1,17 @@
-<div class="mb-3">
-    <label for="user_id" class="form-label">Pemesan</label>
-    <select id="user_id" name="user_id" class="form-select @error('user_id') is-invalid @enderror">
-        <option value="">Pilih pemesan</option>
-        @foreach ($semua_user as $user)
-            <option value="{{ $user->id }}" @selected(old('user_id', $booking->user_id ?? null) == $user->id)>{{ $user->name }}</option>
-        @endforeach
-    </select>
-    @error('user_id')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
+@if (auth()->user()->isAdmin())
+    <div class="mb-3">
+        <label for="user_id" class="form-label">Pemesan</label>
+        <select id="user_id" name="user_id" class="form-select @error('user_id') is-invalid @enderror">
+            <option value="">Pilih pemesan</option>
+            @foreach ($semua_user as $user)
+                <option value="{{ $user->id }}" @selected(old('user_id', $booking->user_id ?? null) == $user->id)>{{ $user->name }}</option>
+            @endforeach
+        </select>
+        @error('user_id')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+@endif
 <div class="mb-3">
     <label for="field_id" class="form-label">Lapangan</label>
     <select id="field_id" name="field_id" class="form-select @error('field_id') is-invalid @enderror">
@@ -48,15 +50,17 @@
         <div class="invalid-feedback">{{ $message }}</div>
     @enderror
 </div>
-<div class="mb-3">
-    <label for="status" class="form-label">Status</label>
-    <select id="status" name="status" class="form-select @error('status') is-invalid @enderror">
-        @foreach (\App\Models\Booking::STATUS as $kode => $label)
-            <option value="{{ $kode }}" @selected(old('status', $booking->status ?? 'pending') == $kode)>{{ $label }}</option>
-        @endforeach
-    </select>
-    @error('status')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
+@if (auth()->user()->isAdmin())
+    <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select @error('status') is-invalid @enderror">
+            @foreach (\App\Models\Booking::STATUS as $kode => $label)
+                <option value="{{ $kode }}" @selected(old('status', $booking->status ?? 'pending') == $kode)>{{ $label }}</option>
+            @endforeach
+        </select>
+        @error('status')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+@endif
 <p class="text-secondary mb-0">Total harga dihitung otomatis dari harga lapangan dan lama bermain.</p>

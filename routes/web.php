@@ -1,23 +1,49 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\FieldController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PlayerController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TournamentController;
 use App\Http\Controllers\TournamentTeamController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VenueController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+// Hanya untuk tamu (belum login).
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+});
 
-Route::resource('bookings', BookingController::class)->except('show');
-Route::resource('venues', VenueController::class)->except('show');
-Route::resource('fields', FieldController::class)->except('show');
-Route::resource('facilities', FacilityController::class)->except('show');
-Route::resource('teams', TeamController::class)->except('show');
-Route::resource('players', PlayerController::class)->except('show');
-Route::resource('tournaments', TournamentController::class);
-Route::resource('tournaments.teams', TournamentTeamController::class)->only(['store', 'update', 'destroy']);
+// Harus login, semua level.
+Route::middleware('auth')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
+    Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
+
+    Route::resource('bookings', BookingController::class)->only(['index', 'create', 'store']);
+    Route::patch('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+
+    // Harus login dan berlevel admin.
+    Route::middleware('level:admin')->group(function () {
+        Route::resource('bookings', BookingController::class)->only(['edit', 'update', 'destroy']);
+        Route::resource('venues', VenueController::class)->except('show');
+        Route::resource('fields', FieldController::class)->except('show');
+        Route::resource('facilities', FacilityController::class)->except('show');
+        Route::resource('teams', TeamController::class)->except('show');
+        Route::resource('players', PlayerController::class)->except('show');
+        Route::resource('tournaments', TournamentController::class);
+        Route::resource('tournaments.teams', TournamentTeamController::class)->only(['store', 'update', 'destroy']);
+        Route::resource('users', UserController::class)->except('show');
+
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/bookings', [ReportController::class, 'bookings'])->name('reports.bookings');
+    });
+});

@@ -2,13 +2,20 @@
     $menu = [
         ['route' => 'dashboard', 'aktif' => 'dashboard', 'ikon' => 'bi-speedometer2', 'nama' => 'Dashboard'],
         ['route' => 'bookings.index', 'aktif' => 'bookings.*', 'ikon' => 'bi-calendar-check', 'nama' => 'Booking'],
-        ['route' => 'venues.index', 'aktif' => 'venues.*', 'ikon' => 'bi-geo-alt', 'nama' => 'Venue'],
-        ['route' => 'fields.index', 'aktif' => 'fields.*', 'ikon' => 'bi-grid', 'nama' => 'Lapangan'],
-        ['route' => 'facilities.index', 'aktif' => 'facilities.*', 'ikon' => 'bi-list-check', 'nama' => 'Fasilitas'],
-        ['route' => 'teams.index', 'aktif' => 'teams.*', 'ikon' => 'bi-shield', 'nama' => 'Tim'],
-        ['route' => 'players.index', 'aktif' => 'players.*', 'ikon' => 'bi-people', 'nama' => 'Pemain'],
-        ['route' => 'tournaments.index', 'aktif' => 'tournaments.*', 'ikon' => 'bi-trophy', 'nama' => 'Turnamen'],
     ];
+
+    if (auth()->user()->isAdmin()) {
+        array_push($menu,
+            ['route' => 'venues.index', 'aktif' => 'venues.*', 'ikon' => 'bi-geo-alt', 'nama' => 'Venue'],
+            ['route' => 'fields.index', 'aktif' => 'fields.*', 'ikon' => 'bi-grid', 'nama' => 'Lapangan'],
+            ['route' => 'facilities.index', 'aktif' => 'facilities.*', 'ikon' => 'bi-list-check', 'nama' => 'Fasilitas'],
+            ['route' => 'teams.index', 'aktif' => 'teams.*', 'ikon' => 'bi-shield', 'nama' => 'Tim'],
+            ['route' => 'players.index', 'aktif' => 'players.*', 'ikon' => 'bi-people', 'nama' => 'Pemain'],
+            ['route' => 'tournaments.index', 'aktif' => 'tournaments.*', 'ikon' => 'bi-trophy', 'nama' => 'Turnamen'],
+            ['route' => 'users.index', 'aktif' => 'users.*', 'ikon' => 'bi-person-gear', 'nama' => 'Pengguna'],
+            ['route' => 'reports.index', 'aktif' => 'reports.*', 'ikon' => 'bi-file-earmark-pdf', 'nama' => 'Laporan'],
+        );
+    }
 @endphp
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
     <div class="sidebar-brand">

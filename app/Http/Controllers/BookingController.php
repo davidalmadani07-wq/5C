@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Field;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
@@ -34,7 +35,9 @@ class BookingController extends Controller
         $cari = $request->string('cari')->trim()->value();
         $status = $request->string('status')->value();
 
+        // Pelanggan hanya melihat booking miliknya sendiri.
         $semua_booking = Booking::with(['user', 'field.venue'])
+            ->when(! $request->user()->isAdmin(), fn ($query) => $query->whereBelongsTo($request->user()))
             ->when($cari !== '', fn ($query) => $query->where(fn ($q) => $q
                 ->whereHas('user', fn ($user) => $user->where('name', 'like', "%{$cari}%"))
                 ->orWhereHas('field', fn ($field) => $field->where('name', 'like', "%{$cari}%"))))
@@ -78,9 +81,29 @@ class BookingController extends Controller
         return redirect()->route('bookings.index')->with('success', 'Booking berhasil dihapus.');
     }
 
+    /** Pelanggan membatalkan booking miliknya selama belum dikonfirmasi. */
+    public function cancel(Request $request, Booking $booking): RedirectResponse
+    {
+        abort_unless($booking->user()->is($request->user()), 403, 'Booking ini bukan milik Anda.');
+
+        if ($booking->status !== 'pending') {
+            return redirect()->route('bookings.index')
+                ->with('error', 'Hanya booking yang masih menunggu yang bisa dibatalkan.');
+        }
+
+        $booking->update(['status' => 'cancelled']);
+
+        return redirect()->route('bookings.index')->with('success', 'Booking berhasil dibatalkan.');
+    }
+
     /** Validasi, cek jadwal, dan hitung harga. Dipakai oleh store dan update. */
     private function simpan(Request $request, Booking $booking): void
     {
+        // Pelanggan hanya bisa memesan untuk dirinya sendiri dan menunggu konfirmasi admin.
+        if (! $request->user()->isAdmin()) {
+            $request->merge(['user_id' => $request->user()->id, 'status' => 'pending']);
+        }
+
         $data = $request->validate([
             'user_id' => ['required', 'integer', 'exists:users,id'],
             'field_id' => ['required', 'integer', 'exists:fields,id'],

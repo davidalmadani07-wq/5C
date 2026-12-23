@@ -51,7 +51,15 @@
                             <td>Rp{{ number_format($booking->total_price, 0, ',', '.') }}</td>
                             <td><span class="badge text-bg-{{ ['pending' => 'warning', 'confirmed' => 'primary', 'done' => 'success', 'cancelled' => 'secondary'][$booking->status] ?? 'secondary' }}">{{ \App\Models\Booking::STATUS[$booking->status] ?? $booking->status }}</span></td>
                             <td>
-                                @include('layouts.components.opsi', ['resource' => 'bookings', 'data' => $booking, 'nama' => 'booking '.$booking->user->name])
+                                @if (auth()->user()->isAdmin())
+                                    @include('layouts.components.opsi', ['resource' => 'bookings', 'data' => $booking, 'nama' => 'booking '.$booking->user->name])
+                                @elseif ($booking->status === 'pending')
+                                    <form action="{{ route('bookings.cancel', $booking) }}" method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Batalkan</button>
+                                    </form>
+                                @endif
                             </td>
                         </tr>
                     @empty
