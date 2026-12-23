@@ -1,0 +1,30 @@
+@php
+    $menu = [
+        ['route' => 'dashboard', 'aktif' => 'dashboard', 'ikon' => 'bi-speedometer2', 'nama' => 'Dashboard'],
+        ['route' => 'bookings.index', 'aktif' => 'bookings.*', 'ikon' => 'bi-calendar-check', 'nama' => 'Booking'],
+        ['route' => 'venues.index', 'aktif' => 'venues.*', 'ikon' => 'bi-geo-alt', 'nama' => 'Venue'],
+        ['route' => 'fields.index', 'aktif' => 'fields.*', 'ikon' => 'bi-grid', 'nama' => 'Lapangan'],
+        ['route' => 'facilities.index', 'aktif' => 'facilities.*', 'ikon' => 'bi-list-check', 'nama' => 'Fasilitas'],
+    ];
+@endphp
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <div class="sidebar-brand">
+        <a href="{{ route('dashboard') }}" class="brand-link">
+            <span class="brand-text fw-light">Minisoccer</span>
+        </a>
+    </div>
+    <div class="sidebar-wrapper">
+        <nav class="mt-2" aria-label="Menu utama">
+            <ul class="nav sidebar-menu flex-column">
+                @foreach ($menu as $item)
+                    <li class="nav-item">
+                        <a href="{{ route($item['route']) }}" @class(['nav-link', 'active' => request()->routeIs($item['aktif'])])>
+                            <i class="nav-icon bi {{ $item['ikon'] }}" aria-hidden="true"></i>
+                            <p>{{ $item['nama'] }}</p>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </nav>
+    </div>
+</aside>
