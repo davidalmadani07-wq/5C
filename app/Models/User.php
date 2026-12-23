@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -29,6 +30,12 @@ public function teams(): HasMany
 public function bookings(): HasMany
 {
     return $this->hasMany(Booking::class);
+}
+
+/** Semua pemain dari tim yang dikelola user ini. */
+public function players(): HasManyThrough
+{
+    return $this->hasManyThrough(Player::class, Team::class);
 }
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
