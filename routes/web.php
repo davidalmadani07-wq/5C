@@ -8,6 +8,7 @@ use App\Http\Controllers\FieldController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TournamentController;
 use App\Http\Controllers\TournamentTeamController;
@@ -28,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
 
+    Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule.index');
     Route::resource('bookings', BookingController::class)->only(['index', 'create', 'store']);
     Route::patch('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
 

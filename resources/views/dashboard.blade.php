@@ -5,6 +5,9 @@
 @section('content')
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <p class="mb-0 me-auto">Selamat datang, {{ auth()->user()->name }}.</p>
+        <a href="{{ route('schedule.index') }}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Lihat Jadwal
+        </a>
         <a href="{{ route('bookings.create') }}" class="btn btn-sm btn-success">
             <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah Booking
         </a>
@@ -24,6 +27,9 @@
             </div>
         @endforeach
     </div>
+    @isset($per_bulan)
+        @include('dashboard-charts')
+    @endisset
     <div class="card mb-4">
         <div class="card-header">
             <h2 class="card-title">Booking Terdekat</h2>

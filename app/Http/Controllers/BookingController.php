@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class BookingController extends Controller
 {
@@ -50,9 +51,12 @@ class BookingController extends Controller
         return view('bookings.index', compact('semua_booking', 'cari', 'status'));
     }
 
-    public function create()
+    /** Isian awal diambil dari URL jika pengguna datang dari halaman jadwal. */
+    public function create(Request $request): View
     {
-        return view('bookings.create', $this->pilihan());
+        $awal = array_filter($request->only(['field_id', 'booking_date', 'start_time', 'end_time']), 'is_string');
+
+        return view('bookings.create', ['awal' => $awal, ...$this->pilihan()]);
     }
 
     public function store(Request $request)
@@ -113,6 +117,11 @@ class BookingController extends Controller
             'end_time' => ['required', 'date_format:H:i', 'after:start_time'],
             'status' => ['required', Rule::in(array_keys(Booking::STATUS))],
         ], $this->pesan);
+
+        // Admin tetap boleh mencatat pemesan yang datang langsung.
+        if (! $request->user()->isAdmin() && Carbon::parse($data['booking_date'].' '.$data['start_time'])->isPast()) {
+            throw ValidationException::withMessages(['start_time' => 'Jam tersebut sudah lewat.']);
+        }
 
         // Samakan dengan format jam di database (JJ:MM:DD).
         $data['start_time'] .= ':00';
