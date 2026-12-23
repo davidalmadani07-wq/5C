@@ -13,6 +13,13 @@ class CompetitionTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->admin()->create());
+    }
+
     public function test_semua_halaman_bisa_dibuka_dengan_data_seeder(): void
     {
         $this->seed();

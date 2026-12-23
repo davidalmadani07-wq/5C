@@ -12,6 +12,13 @@ class BookingTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->admin()->create());
+    }
+
     private function data(Field $field, array $ubah = []): array
     {
         return [
