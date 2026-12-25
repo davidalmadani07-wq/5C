@@ -14,6 +14,8 @@ erDiagram
     TEAMS ||--o{ PLAYERS : "has"
     TEAMS ||--o{ TEAM_TOURNAMENT : "joins via"
     TOURNAMENTS ||--o{ TEAM_TOURNAMENT : "hosts via"
+    TOURNAMENTS ||--o{ TOURNAMENT_MATCHES : "schedules"
+    TEAMS ||--o{ TOURNAMENT_MATCHES : "plays home or away"
 
     USERS {
         bigint id PK
@@ -75,6 +77,16 @@ erDiagram
         date end_date
         int registration_fee
         string status
+    }
+    TOURNAMENT_MATCHES {
+        bigint id PK
+        bigint tournament_id FK
+        bigint home_team_id FK
+        bigint away_team_id FK
+        int round
+        date match_date
+        int home_score "nullable"
+        int away_score "nullable"
     }
     TEAM_TOURNAMENT {
         bigint id PK
