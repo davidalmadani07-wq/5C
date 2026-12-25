@@ -5,6 +5,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\FieldController;
+use App\Http\Controllers\MyTeamController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PlayerController;
@@ -39,6 +40,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/bookings/{booking}/payments', [PaymentController::class, 'show'])->name('bookings.payments.show');
     Route::post('/bookings/{booking}/payments', [PaymentController::class, 'store'])->name('bookings.payments.store');
     Route::get('/payments/{payment}/proof', [PaymentController::class, 'proof'])->name('payments.proof');
+
+    // Tim milik sendiri. Kepemilikan diperiksa di controller.
+    Route::resource('my-teams', MyTeamController::class)->parameters(['my-teams' => 'team'])->except(['create', 'edit']);
+    Route::post('/my-teams/{team}/players', [MyTeamController::class, 'storePlayer'])->name('my-teams.players.store');
+    Route::delete('/my-teams/{team}/players/{player}', [MyTeamController::class, 'destroyPlayer'])->scopeBindings()->name('my-teams.players.destroy');
+    Route::post('/my-teams/{team}/tournaments', [MyTeamController::class, 'register'])->name('my-teams.tournaments.store');
+    Route::delete('/my-teams/{team}/tournaments/{tournament}', [MyTeamController::class, 'withdraw'])->name('my-teams.tournaments.destroy');
 
     // Harus login dan berlevel admin.
     Route::middleware('level:admin')->group(function () {

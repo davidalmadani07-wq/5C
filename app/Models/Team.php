@@ -12,6 +12,9 @@ class Team extends Model
 {
     use HasFactory;
 
+    /** Jumlah pemain paling sedikit untuk mengikuti turnamen. */
+    public const MIN_PEMAIN = 7;
+
     protected $fillable = ['user_id', 'name', 'logo'];
 
     public function manager(): BelongsTo

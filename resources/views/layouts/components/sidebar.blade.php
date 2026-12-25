@@ -18,6 +18,8 @@
             ['route' => 'users.index', 'aktif' => 'users.*', 'ikon' => 'bi-person-gear', 'nama' => 'Pengguna'],
             ['route' => 'reports.index', 'aktif' => 'reports.*', 'ikon' => 'bi-file-earmark-pdf', 'nama' => 'Laporan'],
         );
+    } else {
+        $menu[] = ['route' => 'my-teams.index', 'aktif' => 'my-teams.*', 'ikon' => 'bi-shield', 'nama' => 'Tim Saya'];
     }
 @endphp
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
