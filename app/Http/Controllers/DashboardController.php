@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Facility;
 use App\Models\Field;
+use App\Models\Payment;
 use App\Models\Team;
 use App\Models\Tournament;
 use App\Models\Venue;
@@ -42,6 +43,7 @@ class DashboardController extends Controller
                 ['Turnamen', Tournament::count(), 'tournaments.index', 'warning'],
             ],
             'booking_terdekat' => $booking_terdekat,
+            'pembayaran_menunggu' => Payment::where('status', 'pending')->count(),
             ...$this->grafik(),
         ]);
     }

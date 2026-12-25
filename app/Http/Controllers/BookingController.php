@@ -37,7 +37,7 @@ class BookingController extends Controller
         $status = $request->string('status')->value();
 
         // Pelanggan hanya melihat booking miliknya sendiri.
-        $semua_booking = Booking::with(['user', 'field.venue'])
+        $semua_booking = Booking::with(['user', 'field.venue', 'latestPayment'])
             ->when(! $request->user()->isAdmin(), fn ($query) => $query->whereBelongsTo($request->user()))
             ->when($cari !== '', fn ($query) => $query->where(fn ($q) => $q
                 ->whereHas('user', fn ($user) => $user->where('name', 'like', "%{$cari}%"))
@@ -80,6 +80,11 @@ class BookingController extends Controller
 
     public function destroy(Booking $booking)
     {
+        if ($booking->payments()->exists()) {
+            return redirect()->route('bookings.index')
+                ->with('error', 'Booking tidak bisa dihapus karena memiliki riwayat pembayaran. Ubah statusnya menjadi dibatalkan.');
+        }
+
         $booking->delete();
 
         return redirect()->route('bookings.index')->with('success', 'Booking berhasil dihapus.');
@@ -93,6 +98,11 @@ class BookingController extends Controller
         if ($booking->status !== 'pending') {
             return redirect()->route('bookings.index')
                 ->with('error', 'Hanya booking yang masih menunggu yang bisa dibatalkan.');
+        }
+
+        if ($booking->payments()->whereIn('status', ['pending', 'approved'])->exists()) {
+            return redirect()->route('bookings.index')
+                ->with('error', 'Booking tidak bisa dibatalkan karena pembayarannya sudah dikirim.');
         }
 
         $booking->update(['status' => 'cancelled']);

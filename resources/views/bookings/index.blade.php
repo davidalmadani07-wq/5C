@@ -34,6 +34,7 @@
                         <th>Jam</th>
                         <th>Total</th>
                         <th>Status</th>
+                        <th>Pembayaran</th>
                         <th style="width: 40px">Opsi</th>
                     </tr>
                 </thead>
@@ -51,6 +52,15 @@
                             <td>Rp{{ number_format($booking->total_price, 0, ',', '.') }}</td>
                             <td><span class="badge text-bg-{{ ['pending' => 'warning', 'confirmed' => 'primary', 'done' => 'success', 'cancelled' => 'secondary'][$booking->status] ?? 'secondary' }}">{{ \App\Models\Booking::STATUS[$booking->status] ?? $booking->status }}</span></td>
                             <td>
+                                @if ($booking->latestPayment)
+                                    <a href="{{ route('bookings.payments.show', $booking) }}" class="badge text-bg-{{ \App\Models\Payment::WARNA[$booking->latestPayment->status] ?? 'secondary' }}">{{ \App\Models\Payment::STATUS[$booking->latestPayment->status] ?? $booking->latestPayment->status }}</a>
+                                @elseif (in_array($booking->status, ['pending', 'confirmed'], true) && $booking->user_id === auth()->id())
+                                    <a href="{{ route('bookings.payments.show', $booking) }}" class="btn btn-sm btn-success">Bayar</a>
+                                @else
+                                    <span class="text-secondary">Belum ada</span>
+                                @endif
+                            </td>
+                            <td>
                                 @if (auth()->user()->isAdmin())
                                     @include('layouts.components.opsi', ['resource' => 'bookings', 'data' => $booking, 'nama' => 'booking '.$booking->user->name])
                                 @elseif ($booking->status === 'pending')
@@ -64,7 +74,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center text-secondary">Data booking tidak ditemukan.</td>
+                            <td colspan="9" class="text-center text-secondary">Data booking tidak ditemukan.</td>
                         </tr>
                     @endforelse
                 </tbody>

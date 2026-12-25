@@ -12,6 +12,12 @@
             <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah Booking
         </a>
     </div>
+    @if (($pembayaran_menunggu ?? 0) > 0)
+        <div class="alert alert-warning" role="alert">
+            {{ $pembayaran_menunggu }} pembayaran menunggu diperiksa.
+            <a href="{{ route('payments.index', ['status' => 'pending']) }}" class="alert-link">Periksa sekarang</a>
+        </div>
+    @endif
     <div class="row">
         @foreach ($kotak as [$nama, $jumlah, $route, $warna])
             <div class="col-6 col-lg-4">

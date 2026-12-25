@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\FieldController;
 use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScheduleController;
@@ -32,10 +33,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule.index');
     Route::resource('bookings', BookingController::class)->only(['index', 'create', 'store']);
     Route::patch('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+    Route::get('/bookings/{booking}/payments', [PaymentController::class, 'show'])->name('bookings.payments.show');
+    Route::post('/bookings/{booking}/payments', [PaymentController::class, 'store'])->name('bookings.payments.store');
+    Route::get('/payments/{payment}/proof', [PaymentController::class, 'proof'])->name('payments.proof');
 
     // Harus login dan berlevel admin.
     Route::middleware('level:admin')->group(function () {
         Route::resource('bookings', BookingController::class)->only(['edit', 'update', 'destroy']);
+        Route::resource('payments', PaymentController::class)->only(['index', 'update']);
         Route::resource('venues', VenueController::class)->except('show');
         Route::resource('fields', FieldController::class)->except('show');
         Route::resource('facilities', FacilityController::class)->except('show');

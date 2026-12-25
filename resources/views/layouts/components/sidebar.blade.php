@@ -7,6 +7,7 @@
 
     if (auth()->user()->isAdmin()) {
         array_push($menu,
+            ['route' => 'payments.index', 'aktif' => 'payments.*', 'ikon' => 'bi-cash-coin', 'nama' => 'Pembayaran'],
             ['route' => 'venues.index', 'aktif' => 'venues.*', 'ikon' => 'bi-geo-alt', 'nama' => 'Venue'],
             ['route' => 'fields.index', 'aktif' => 'fields.*', 'ikon' => 'bi-grid', 'nama' => 'Lapangan'],
             ['route' => 'facilities.index', 'aktif' => 'facilities.*', 'ikon' => 'bi-list-check', 'nama' => 'Fasilitas'],
