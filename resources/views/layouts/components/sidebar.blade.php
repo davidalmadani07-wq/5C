@@ -3,6 +3,7 @@
         ['route' => 'dashboard', 'aktif' => 'dashboard', 'ikon' => 'bi-speedometer2', 'nama' => 'Dashboard'],
         ['route' => 'schedule.index', 'aktif' => 'schedule.*', 'ikon' => 'bi-calendar3', 'nama' => 'Jadwal'],
         ['route' => 'bookings.index', 'aktif' => 'bookings.*', 'ikon' => 'bi-calendar-check', 'nama' => 'Booking'],
+        ['route' => 'standings.index', 'aktif' => 'standings.*', 'ikon' => 'bi-list-ol', 'nama' => 'Klasemen'],
     ];
 
     if (auth()->user()->isAdmin()) {

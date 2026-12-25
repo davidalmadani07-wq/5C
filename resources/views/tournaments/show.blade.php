@@ -11,6 +11,7 @@
             <span class="badge text-bg-{{ ['open' => 'success', 'ongoing' => 'primary', 'finished' => 'secondary'][$tournament->status] ?? 'secondary' }}">{{ \App\Models\Tournament::STATUS[$tournament->status] ?? $tournament->status }}</span>
             <span>{{ $tournament->start_date->translatedFormat('d M Y') }} - {{ $tournament->end_date->translatedFormat('d M Y') }}</span>
             <span class="me-auto">Biaya Rp{{ number_format($tournament->registration_fee, 0, ',', '.') }}</span>
+            <a href="{{ route('tournaments.matches.index', $tournament) }}" class="btn btn-sm btn-primary">Jadwal dan Skor</a>
             <a href="{{ route('tournaments.index') }}" class="btn btn-sm btn-secondary">Kembali</a>
         </div>
     </div>

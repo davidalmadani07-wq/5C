@@ -36,7 +36,7 @@ class TournamentTeamController extends Controller
     /** Ubah data pivot: status pendaftaran dan peringkat akhir. */
     public function update(Request $request, Tournament $tournament, Team $team): RedirectResponse
     {
-        $tournament->teams()->findOrFail($team->id);
+        $peserta = $tournament->teams()->findOrFail($team->id);
 
         $data = $request->validate([
             'status' => ['required', Rule::in(array_keys(Tournament::REGISTRATION_STATUS))],
@@ -52,6 +52,10 @@ class TournamentTeamController extends Controller
             'final_rank.unique' => 'Peringkat sudah dipakai tim lain.',
         ]);
 
+        if ($data['status'] !== $peserta->pivot->status && $tournament->matches()->exists()) {
+            return $this->terkunci($tournament);
+        }
+
         $tournament->teams()->updateExistingPivot($team->id, [
             'status' => $data['status'],
             'final_rank' => $data['final_rank'] ?? null,
@@ -62,8 +66,18 @@ class TournamentTeamController extends Controller
 
     public function destroy(Tournament $tournament, Team $team): RedirectResponse
     {
+        if ($tournament->matches()->exists()) {
+            return $this->terkunci($tournament);
+        }
+
         $tournament->teams()->detach($team->id);
 
         return redirect()->route('tournaments.show', $tournament)->with('success', 'Tim berhasil dikeluarkan dari turnamen.');
+    }
+
+    private function terkunci(Tournament $tournament): RedirectResponse
+    {
+        return redirect()->route('tournaments.show', $tournament)
+            ->with('error', 'Peserta tidak bisa diubah karena jadwal pertandingan sudah dibuat.');
     }
 }
