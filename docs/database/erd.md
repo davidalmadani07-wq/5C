@@ -7,6 +7,8 @@ erDiagram
     USERS ||--o{ BOOKINGS : "makes"
     VENUES ||--o{ FIELDS : "has"
     FIELDS ||--o{ BOOKINGS : "booked in"
+    BOOKINGS ||--o{ PAYMENTS : "paid by"
+    USERS |o--o{ PAYMENTS : "verifies"
     FIELDS ||--o{ FACILITY_FIELD : "equipped via"
     FACILITIES ||--o{ FACILITY_FIELD : "provided via"
     TEAMS ||--o{ PLAYERS : "has"
@@ -91,6 +93,16 @@ erDiagram
         time end_time
         int total_price
         string status
+    }
+    PAYMENTS {
+        bigint id PK
+        bigint booking_id FK
+        int amount
+        string proof_path
+        string status
+        string note "nullable"
+        bigint verified_by FK "nullable"
+        timestamp verified_at "nullable"
     }
 ```
 
