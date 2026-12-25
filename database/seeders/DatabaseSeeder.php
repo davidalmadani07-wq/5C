@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             PlayerSeeder::class,
             TournamentSeeder::class,
             BookingSeeder::class,
+            PaymentSeeder::class,
         ]);
     }
 }
